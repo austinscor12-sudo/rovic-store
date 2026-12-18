@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ROVIC® | More than style. Indumentaria &amp; lifestyle.</title>
+  <meta name="description" content="ROVIC®: indumentaria urbana y lifestyle. Comprá online y cerrá tu pedido por WhatsApp.">
+  <meta name="theme-color" content="#111111">
+
+  <!-- PWA: manifiesto propio de la Tienda -->
+  <link rel="manifest" href="/manifest-store.json">
+  <link rel="icon" type="image/png" href="/icons/store-192.png">
+  <link rel="apple-touch-icon" href="/icons/store-apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ROVIC">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/store.css">
+</head>
+<body data-app="store">
+
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="ROVIC, ir al inicio">ROVIC<sup>®</sup></a>
+    <div class="header-actions">
+      <button type="button" id="btn-install" class="btn btn-sm btn-outline">Descargar App</button>
+      <button type="button" id="btn-cart" class="btn btn-sm btn-solid" aria-controls="cart">Carrito (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="wordmark">ROVIC<sup>®</sup></h1>
+      <p class="hero-sub">More than style. Indumentaria &amp; lifestyle.</p>
+      <div class="hero-actions">
+        <a id="btn-coleccion" class="btn btn-solid btn-lg" href="#coleccion">VER COLECCIÓN</a>
+        <button type="button" id="btn-nuevos" class="btn btn-outline btn-lg">NUEVOS INGRESOS</button>
+      </div>
+    </section>
+
+    <section id="coleccion" class="shop" aria-labelledby="shop-title">
+      <div class="shop-head">
+        <h2 id="shop-title" class="shop-title">Colección</h2>
+        <input id="search" class="search" type="search" placeholder="Buscar prendas" aria-label="Buscar prendas" autocomplete="off">
+      </div>
+      <div id="categories" class="chips" role="group" aria-label="Categorías"></div>
+      <p id="demo-note" class="demo-note" hidden>Estás viendo productos de ejemplo. Pegá tus credenciales de Firebase en js/firebase-config.js para cargar los reales.</p>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <p id="empty" class="empty" hidden>No encontramos prendas con ese filtro. Probá con otra categoría o borrá la búsqueda.</p>
+    </section>
+  </main>
+
+  <!-- Carrito lateral -->
+  <div id="cart-overlay" class="overlay" hidden></div>
+  <aside id="cart" class="cart" aria-label="Carrito de compras" inert>
+    <div class="cart-head">
+      <h2>Tu carrito</h2>
+      <button type="button" id="cart-close" class="icon-btn" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <ul id="cart-items" class="cart-items"></ul>
+    <p id="cart-empty" class="cart-empty">Todavía no agregaste prendas.</p>
+    <div class="cart-foot">
+      <label class="field-label" for="customer-name">Tu nombre (opcional)</label>
+      <input id="customer-name" class="field" type="text" placeholder="Para identificar tu pedido" autocomplete="name">
+      <div class="cart-total"><span>Total</span><strong id="cart-total">$0</strong></div>
+      <button type="button" id="btn-checkout" class="btn btn-solid btn-lg btn-block">Finalizar por WhatsApp</button>
+      <button type="button" id="btn-clear" class="link-btn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <p class="footer-brand">ROVIC<sup>®</sup></p>
+    <p class="footer-slogan">More than style. Indumentaria &amp; lifestyle.</p>
+    <!-- CAMBIÁ el link por el Instagram real de Nodo Digital -->
+    <p class="footer-credit">Desarrollado por <a href="https://www.instagram.com/nododigital" target="_blank" rel="noopener noreferrer">Nodo Digital</a></p>
+  </footer>
+
+  <div id="toasts" class="toast-wrap" aria-live="polite"></div>
+
+  <script type="module" src="/js/install-app.js"></script>
+  <script type="module" src="/js/store.js"></script>
+</body>
+</html>

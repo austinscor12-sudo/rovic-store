@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ROVIC® Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111111">
+
+  <!-- PWA: manifiesto propio del Panel (se instala como app separada de la Tienda) -->
+  <link rel="manifest" href="/manifest-admin.json">
+  <link rel="icon" type="image/png" href="/icons/admin-192.png">
+  <link rel="apple-touch-icon" href="/icons/admin-apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ROVIC Admin">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-app="admin">
+
+  <!-- Pantalla de acceso -->
+  <section id="view-login" class="login">
+    <div class="login-box">
+      <h1 class="login-brand">ROVIC<sup>®</sup> Admin</h1>
+      <p class="login-text">Panel privado. Ingresá con la cuenta de Google del dueño.</p>
+      <button type="button" id="btn-google" class="btn btn-solid btn-lg btn-block">Ingresar con Google</button>
+      <p id="login-msg" class="login-msg" role="alert"></p>
+      <button type="button" id="btn-install-login" class="link-btn">Descargar App</button>
+    </div>
+  </section>
+
+  <!-- Panel -->
+  <div id="view-app" hidden>
+    <header class="admin-header">
+      <span class="brand">ROVIC<sup>®</sup> Admin</span>
+      <div class="header-actions">
+        <span id="user-email" class="user-email"></span>
+        <button type="button" id="btn-install" class="btn btn-sm btn-outline">Descargar App</button>
+        <button type="button" id="btn-logout" class="btn btn-sm btn-outline">Salir</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="stats" id="stats"></div>
+
+      <div class="toolbar">
+        <input id="admin-search" class="field" type="search" placeholder="Buscar producto" aria-label="Buscar producto" autocomplete="off">
+        <select id="admin-cat" class="field" aria-label="Filtrar por categoría"></select>
+        <button type="button" id="btn-new" class="btn btn-solid">Nuevo producto</button>
+      </div>
+
+      <div id="admin-list" class="admin-list"></div>
+      <p id="admin-empty" class="empty" hidden>Todavía no hay productos. Tocá "Nuevo producto" para cargar el primero.</p>
+    </main>
+  </div>
+
+  <!-- Editor de producto -->
+  <div id="editor-overlay" class="overlay" hidden></div>
+  <aside id="editor" class="editor" aria-label="Editor de producto" inert>
+    <form id="product-form" class="editor-form" novalidate>
+      <div class="editor-head">
+        <h2 id="editor-title">Nuevo producto</h2>
+        <button type="button" id="editor-close" class="icon-btn" aria-label="Cerrar editor">&times;</button>
+      </div>
+
+      <div class="editor-body">
+        <label class="field-label" for="f-name">Nombre</label>
+        <input id="f-name" name="name" class="field" type="text" required maxlength="80" placeholder="Ej: Remera Oversize Black">
+
+        <label class="field-label" for="f-desc">Descripción</label>
+        <textarea id="f-desc" name="description" class="field" rows="3" maxlength="400" placeholder="Material, calce, detalles"></textarea>
+
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="f-price">Precio (ARS)</label>
+            <input id="f-price" name="price" class="field" type="number" inputmode="numeric" min="0" step="1" required placeholder="25000">
+          </div>
+          <div>
+            <label class="field-label" for="f-discount">Descuento (%)</label>
+            <input id="f-discount" name="discount" class="field" type="number" inputmode="numeric" min="0" max="90" step="1" value="0">
+          </div>
+        </div>
+
+        <label class="field-label" for="f-category">Categoría</label>
+        <input id="f-category" name="category" class="field" type="text" list="category-list" required maxlength="40" placeholder="Remeras, Buzos, Gorras…">
+        <datalist id="category-list"></datalist>
+
+        <fieldset class="fieldset">
+          <legend class="field-label">Stock por talle</legend>
+          <div class="chip-checks" id="size-checks">
+            <label class="chip-check"><input type="checkbox" name="size" value="S" checked><span>S</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="M" checked><span>M</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="L" checked><span>L</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="XL" checked><span>XL</span></label>
+          </div>
+          <p class="hint">Talle tildado = hay stock. Destildalo para marcarlo agotado.</p>
+        </fieldset>
+
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" name="active" checked><span>Visible en la tienda</span></label>
+          <label class="toggle"><input type="checkbox" name="isNew"><span>Marcar como nuevo ingreso</span></label>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend class="field-label">Fotos (la primera es la principal)</legend>
+          <input id="f-files" type="file" accept="image/*" multiple hidden>
+          <button type="button" id="btn-upload" class="btn btn-outline btn-block">Subir fotos desde el celular o PC</button>
+          <p id="upload-status" class="hint" role="status"></p>
+          <div id="img-preview" class="img-preview"></div>
+        </fieldset>
+      </div>
+
+      <div class="editor-foot">
+        <button type="submit" id="btn-save" class="btn btn-solid">Guardar</button>
+        <button type="button" id="btn-cancel" class="btn btn-outline">Cancelar</button>
+        <button type="button" id="btn-delete" class="btn btn-danger" hidden>Eliminar</button>
+      </div>
+    </form>
+  </aside>
+
+  <div id="toasts" class="toast-wrap" aria-live="polite"></div>
+
+  <script type="module" src="/js/install-app.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
