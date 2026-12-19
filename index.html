@@ -72,12 +72,65 @@
     </div>
   </aside>
 
+    <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me®!%20Tengo%20una%20consulta%20sobre%20una%20prenda." class="wa-float" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.5L3 29l6.7-1.7c1.9 1 4 1.6 6.3 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm7.6 18.4c-.3.9-1.8 1.7-2.5 1.8-.7.1-1.5.2-4.8-1.1-4.1-1.6-6.7-5.8-6.9-6.1-.2-.3-1.6-2.2-1.6-4.2s1-3 1.4-3.4c.4-.4.8-.5 1.1-.5h.8c.3 0 .6-.1.9.7.3.8 1.1 2.8 1.2 3 .1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.1.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.3 1.1 2.7 1.3.4.2.7.3.8.5.1.1.1.8-.2 1.7z"/></svg>
+  </a>
+
+  <!-- Modal informativo (Cómo comprar y Preguntas) -->
+  <dialog id="info-modal" class="info-modal">
+    <div class="info-modal-box">
+      <div class="info-modal-head">
+        <h3 id="info-modal-title">Información</h3>
+        <button type="button" onclick="document.getElementById('info-modal').close()" class="icon-btn">&times;</button>
+      </div>
+      <div id="info-modal-body" class="info-modal-body"></div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
-    <p class="footer-brand">ROVIC<sup>®</sup></p>
-    <p class="footer-slogan">More than style. Indumentaria &amp; lifestyle.</p>
-    <!-- CAMBIÁ el link por el Instagram real de Nodo Digital -->
-    <p class="footer-credit">Desarrollado por <a href="https://www.instagram.com/nododigital" target="_blank" rel="noopener noreferrer">Nodo Digital</a></p>
+    <div class="footer-grid">
+      <div>
+        <h4>SOBRE NOSOTROS</h4>
+        <p class="footer-brand">ROVIC<sup>®</sup></p>
+        <p>More than style. Indumentaria &amp; lifestyle.</p>
+        <p>Corrientes, Argentina</p>
+      </div>
+      <div>
+        <h4>ATENCIÓN AL CLIENTE</h4>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/5493794292914" target="_blank" rel="noopener">CONTACTO WHATSAPP</a></li>
+          <li><button type="button" class="link-btn" onclick="openInfoModal('comprar')">CÓMO COMPRAR</button></li>
+          <li><button type="button" class="link-btn" onclick="openInfoModal('faq')">PREGUNTAS FRECUENTES</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>SEGUINOS</h4>
+        <p>Enterate de los nuevos ingresos y lanzamientos.</p>
+        <a href="https://www.instagram.com/rovicest.2026/" target="_blank" rel="noopener" class="footer-ig">INSTAGRAM @ROVICEST.2026</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright 2026 ROVIC<sup>®</sup> &copy; Desarrollo web por <a href="https://seme-studio.pages.dev/" target="_blank" rel="noopener"><strong>Nodo Digital</strong></a></p>
+    </div>
   </footer>
+
+  <script>
+    function openInfoModal(type) {
+      const modal = document.getElementById('info-modal');
+      const title = document.getElementById('info-modal-title');
+      const body = document.getElementById('info-modal-body');
+      if (type === 'comprar') {
+        title.textContent = 'Cómo comprar';
+        body.innerHTML = '<p><strong>1.</strong> Elegí las prendas que te gusten y seleccioná tu talle.</p><p><strong>2.</strong> Tocá <em>Agregar al carrito</em>.</p><p><strong>3.</strong> Abrí tu carrito arriba a la derecha y tocá <em>Finalizar por WhatsApp</em>. Se abrirá nuestro chat con tu pedido listo para coordinar pago y envío.</p>';
+      } else {
+        title.textContent = 'Preguntas frecuentes';
+        body.innerHTML = '<p><strong>¿Qué medios de pago aceptan?</strong><br>Transferencia bancaria, Mercado Pago y efectivo.</p><p><strong>¿Hacen envíos?</strong><br>Sí, coordinamos envíos por moto en el día o correo a todo el país por WhatsApp.</p><p><strong>¿Tienen cambio?</strong><br>Sí, dentro de los 10 días de recibida la prenda, sin uso y con etiqueta.</p>';
+      }
+      modal.showModal();
+    }
+  </script>
+
 
   <div id="toasts" class="toast-wrap" aria-live="polite"></div>
 
