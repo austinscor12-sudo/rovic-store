@@ -10,7 +10,10 @@ import {
   collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-const SIZES = ['S', 'M', 'L', 'XL'];
+const LETTER_SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+const NUMBER_SIZES = ['38', '40', '42', '44', '46', '48'];
+const SIZES = [...LETTER_SIZES, ...NUMBER_SIZES];
+
 
 /* ---------- Utilidades ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -145,9 +148,11 @@ function renderList() {
     (cat === 'all' || p.category === cat) && (!q || norm(`${p.name} ${p.category}`).includes(q)));
 
   $('#admin-empty').hidden = products.length > 0;
-  $('#admin-list').innerHTML = list.map((p) => {
+    $('#admin-list').innerHTML = list.map((p) => {
     const onSale = Number(p.discount) > 0;
     const visible = p.active !== false;
+    const isNumeric = NUMBER_SIZES.some((s) => p.sizes?.[s]);
+    const rowSizes = isNumeric ? NUMBER_SIZES : LETTER_SIZES;
     return `
       <article class="row ${visible ? '' : 'is-off'}" data-id="${esc(p.id)}">
         <div class="row-thumb">${p.images?.[0] ? `<img src="${esc(thumb(p.images[0]))}" alt="" loading="lazy">` : ''}</div>
@@ -160,7 +165,7 @@ function renderList() {
             ${p.isNew ? '<span>Nuevo ingreso</span>' : ''}
           </div>
           <div class="row-sizes" role="group" aria-label="Stock por talle">
-            ${SIZES.map((s) => `<button type="button" class="size-toggle ${p.sizes?.[s] ? 'on' : ''}" data-act="size" data-size="${s}" aria-pressed="${!!p.sizes?.[s]}" aria-label="Talle ${s}, ${p.sizes?.[s] ? 'con stock' : 'agotado'}">${s}</button>`).join('')}
+            ${rowSizes.map((s) => `<button type="button" class="size-toggle ${p.sizes?.[s] ? 'on' : ''}" data-act="size" data-size="${s}" aria-pressed="${!!p.sizes?.[s]}" aria-label="Talle ${s}, ${p.sizes?.[s] ? 'con stock' : 'agotado'}">${s}</button>`).join('')}
           </div>
         </div>
         <div class="row-actions">
@@ -171,6 +176,7 @@ function renderList() {
         </div>
       </article>`;
   }).join('');
+
 }
 
 $('#admin-search').addEventListener('input', renderList);

@@ -93,7 +93,7 @@ function cardHTML(p) {
     : '<div class="card-noimg">ROVIC®</div>';
   const badge = soldOut ? '<span class="badge soldout">Agotado</span>' : onSale ? `<span class="badge">-${Number(p.discount)}%</span>` : '';
   const isNew = p.isNew && !soldOut ? '<span class="badge new">Nuevo</span>' : '';
-    const isNumeric = NUMBER_SIZES.some((s) => p.sizes?.[s]);
+  const isNumeric = NUMBER_SIZES.some((s) => p.sizes?.[s]);
   const activeGroup = isNumeric ? NUMBER_SIZES : LETTER_SIZES;
   const sizes = activeGroup.map((s) => `<button type="button" class="size-btn" data-size="${s}" ${p.sizes?.[s] ? '' : 'disabled'} aria-label="Talle ${s}${p.sizes?.[s] ? '' : ', agotado'}">${s}</button>`).join('');
 

@@ -88,19 +88,31 @@
         </div>
 
         <label class="field-label" for="f-category">Categoría</label>
-        <input id="f-category" name="category" class="field" type="text" list="category-list" required maxlength="40" placeholder="Remeras, Buzos, Gorras…">
+        <input id="f-category" name="category" class="field" type="text" list="category-list" required maxlength="40" placeholder="Bermudas, Remeras, Buzos…">
         <datalist id="category-list"></datalist>
 
-        <fieldset class="fieldset">
-          <legend class="field-label">Stock por talle</legend>
+          <fieldset class="fieldset">
+          <legend class="field-label">Stock por talle (elegí letras o números)</legend>
+          <p class="hint" style="margin-bottom: 6px;">Bermudas / Pantalones:</p>
+          <div class="chip-checks" id="size-checks-num" style="margin-bottom: 10px;">
+            <label class="chip-check"><input type="checkbox" name="size" value="38"><span>38</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="40"><span>40</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="42"><span>42</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="44"><span>44</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="46"><span>46</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="48"><span>48</span></label>
+          </div>
+          <p class="hint" style="margin-bottom: 6px;">Remeras / Buzos / Otros:</p>
           <div class="chip-checks" id="size-checks">
-            <label class="chip-check"><input type="checkbox" name="size" value="S" checked><span>S</span></label>
-            <label class="chip-check"><input type="checkbox" name="size" value="M" checked><span>M</span></label>
-            <label class="chip-check"><input type="checkbox" name="size" value="L" checked><span>L</span></label>
-            <label class="chip-check"><input type="checkbox" name="size" value="XL" checked><span>XL</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="S"><span>S</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="M"><span>M</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="L"><span>L</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="XL"><span>XL</span></label>
+            <label class="chip-check"><input type="checkbox" name="size" value="XXL"><span>XXL</span></label>
           </div>
           <p class="hint">Talle tildado = hay stock. Destildalo para marcarlo agotado.</p>
         </fieldset>
+
 
         <div class="toggles">
           <label class="toggle"><input type="checkbox" name="active" checked><span>Visible en la tienda</span></label>
