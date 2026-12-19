@@ -2,7 +2,10 @@
 import { db, FIREBASE_READY, WHATSAPP_NUMBER } from './firebase-config.js';
 import { collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-const SIZES = ['S', 'M', 'L', 'XL'];
+const LETTER_SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+const NUMBER_SIZES = ['38', '40', '42', '44', '46', '48'];
+const SIZES = [...LETTER_SIZES, ...NUMBER_SIZES];
+
 const CART_KEY = 'rovic-cart-v1';
 
 /* ---------- Utilidades ---------- */
@@ -90,7 +93,10 @@ function cardHTML(p) {
     : '<div class="card-noimg">ROVIC®</div>';
   const badge = soldOut ? '<span class="badge soldout">Agotado</span>' : onSale ? `<span class="badge">-${Number(p.discount)}%</span>` : '';
   const isNew = p.isNew && !soldOut ? '<span class="badge new">Nuevo</span>' : '';
-  const sizes = SIZES.map((s) => `<button type="button" class="size-btn" data-size="${s}" ${p.sizes?.[s] ? '' : 'disabled'} aria-label="Talle ${s}${p.sizes?.[s] ? '' : ', agotado'}">${s}</button>`).join('');
+    const isNumeric = NUMBER_SIZES.some((s) => p.sizes?.[s]);
+  const activeGroup = isNumeric ? NUMBER_SIZES : LETTER_SIZES;
+  const sizes = activeGroup.map((s) => `<button type="button" class="size-btn" data-size="${s}" ${p.sizes?.[s] ? '' : 'disabled'} aria-label="Talle ${s}${p.sizes?.[s] ? '' : ', agotado'}">${s}</button>`).join('');
+
   return `
     <article class="card" data-id="${esc(p.id)}">
       <div class="card-media">${media}${badge}${isNew}</div>
