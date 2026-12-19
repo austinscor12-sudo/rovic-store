@@ -8,6 +8,8 @@ const SIZES = [...LETTER_SIZES, ...NUMBER_SIZES];
 
 const CART_KEY = 'rovic-cart-v1';
 const WA_CONSULTA_TEXT = 'Hola ROVIC®! Quiero hacer una consulta.';
+const LOGO_SM = '/icons/store-192.png?v=6';
+const LOGO_LG = '/icons/store-512.png?v=6';
 
 /* ---------- Utilidades ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -74,6 +76,125 @@ const DEMO = [
   { id: 'd3', name: 'Cargo Utility', category: 'Pantalones', price: 54000, discount: 0, sizes: { S: true, M: true, L: false, XL: false }, images: [], active: true, isNew: false },
   { id: 'd4', name: 'Gorra Trucker ROVIC', category: 'Accesorios', price: 18000, discount: 10, sizes: { S: false, M: false, L: false, XL: false }, images: [], active: true, isNew: false }
 ];
+
+/* ---------- Carrusel Hero de 3 pósters ---------- */
+const heroCarousel = $('#hero-carousel');
+const heroTrack = $('#hero-track');
+const heroDots = [...document.querySelectorAll('.hero-dot')];
+const heroSlides = [...document.querySelectorAll('.hero-slide')];
+const heroPrev = $('#hero-prev');
+const heroNext = $('#hero-next');
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let heroIdx = 0;
+let heroTimer = null;
+let pointerStartX = null;
+
+function goToSlide(index, resetTimer = true) {
+  const total = heroSlides.length;
+  if (!total) return;
+  heroIdx = ((index % total) + total) % total;
+  heroTrack.style.transform = `translate3d(-${heroIdx * 100}%, 0, 0)`;
+  heroDots.forEach((dot, i) => {
+    const active = i === heroIdx;
+    dot.classList.toggle('active', active);
+    dot.setAttribute('aria-selected', String(active));
+  });
+  heroSlides.forEach((slide, i) => {
+    slide.setAttribute('aria-hidden', String(i !== heroIdx));
+  });
+  if (resetTimer) startHeroAuto();
+}
+
+function stopHeroAuto() {
+  if (heroTimer) {
+    clearInterval(heroTimer);
+    heroTimer = null;
+  }
+}
+
+function startHeroAuto() {
+  stopHeroAuto();
+  if (prefersReduced || heroSlides.length < 2) return;
+  heroTimer = setInterval(() => {
+    if (!document.hidden) goToSlide(heroIdx + 1, false);
+  }, 5500);
+}
+
+heroDots.forEach((dot) => {
+  dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide)));
+});
+heroPrev?.addEventListener('click', () => goToSlide(heroIdx - 1));
+heroNext?.addEventListener('click', () => goToSlide(heroIdx + 1));
+
+heroCarousel?.addEventListener('mouseenter', stopHeroAuto);
+heroCarousel?.addEventListener('mouseleave', startHeroAuto);
+heroCarousel?.addEventListener('focusin', stopHeroAuto);
+heroCarousel?.addEventListener('focusout', startHeroAuto);
+
+heroCarousel?.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button, a')) return;
+  pointerStartX = e.clientX;
+});
+heroCarousel?.addEventListener('pointerup', (e) => {
+  if (pointerStartX === null) return;
+  const dx = e.clientX - pointerStartX;
+  pointerStartX = null;
+  if (Math.abs(dx) > 45) goToSlide(heroIdx + (dx < 0 ? 1 : -1));
+});
+heroCarousel?.addEventListener('pointercancel', () => { pointerStartX = null; });
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopHeroAuto();
+  else startHeroAuto();
+});
+
+/* Coloca automáticamente fotos reales de Firestore en los 3 pósters (con fallback al logo R) */
+function hydrateHeroPosters() {
+  const withImg = activeCatalog()
+    .filter((p) => Array.isArray(p.images) && p.images[0])
+    .sort((a, b) => stamp(b) - stamp(a));
+
+  if (!withImg.length) return;
+
+  const used = new Set();
+  const pick = (fn) => {
+    const found = withImg.find((p) => !used.has(p.id) && fn(p));
+    if (found) { used.add(found.id); return found; }
+    return null;
+  };
+
+  const picks = [
+    pick((p) => p.isNew) || pick(() => true),
+    pick((p) => /bermuda|pantalon|cargo/.test(norm(`${p.category} ${p.name}`))) || pick(() => true),
+    pick((p) => Number(p.discount) > 0) || pick(() => true)
+  ];
+
+  const tags = ['DROP 2026', '38 — 48', 'SALE %'];
+
+  picks.forEach((p, idx) => {
+    const slot = $(`[data-poster-slot="${idx}"]`);
+    if (!slot || !p) return;
+
+    const card = document.createElement('div');
+    card.className = 'poster-photo-card';
+    const photo = document.createElement('img');
+    photo.src = img(p.images[0], 700);
+    photo.alt = p.name || 'ROVIC®';
+    photo.loading = idx === 0 ? 'eager' : 'lazy';
+    photo.addEventListener('error', () => {
+      slot.innerHTML = `<div class="poster-mark-stage"><img class="poster-fallback-mark" src="${LOGO_LG}" alt=""><span class="poster-tag">${tags[idx]}</span></div>`;
+    });
+
+    const caption = document.createElement('div');
+    caption.className = 'poster-photo-caption';
+    caption.innerHTML = `<span>${esc(p.name)}</span><strong>${fmt(finalPrice(p))}</strong>`;
+
+    card.appendChild(photo);
+    card.appendChild(caption);
+    slot.innerHTML = '';
+    slot.appendChild(card);
+  });
+}
 
 /* ---------- Catálogo ---------- */
 function activeCatalog() {
@@ -148,7 +269,7 @@ function cardHTML(p) {
   const [main, alt] = p.images || [];
   const media = main
     ? `<img src="${esc(img(main))}" alt="${esc(p.name)}" loading="lazy">${alt ? `<img class="alt" src="${esc(img(alt))}" alt="" loading="lazy">` : ''}`
-    : '<div class="card-noimg">ROVIC®</div>';
+    : `<div class="card-noimg"><img src="${LOGO_SM}" alt="ROVIC®" loading="lazy"><span>ROVIC®</span></div>`;
   const badge = soldOut ? '<span class="badge soldout">Agotado</span>' : onSale ? `<span class="badge">-${Number(p.discount)}%</span>` : '';
   const isNew = p.isNew && !soldOut ? '<span class="badge new">Nuevo</span>' : '';
   const isNumeric = NUMBER_SIZES.some((s) => p.sizes?.[s]);
@@ -188,7 +309,7 @@ function resetAllFilters() {
   renderGrid();
 }
 
-/* Aplica filtros disparados desde el Mega Menu, Header o Menú móvil */
+/* Aplica filtros disparados desde el Mega Menu, Carrusel, Header o Menú móvil */
 function applyNavFilter(el) {
   const mode = el.dataset.navMode || 'all';
   const rawCat = el.dataset.navCat || '';
@@ -412,6 +533,7 @@ infoModal.addEventListener('click', (e) => {
 document.addEventListener('click', (e) => {
   const navBtn = e.target.closest('[data-nav-cat], [data-nav-cats], [data-nav-mode]');
   if (navBtn) {
+    e.preventDefault();
     applyNavFilter(navBtn);
     return;
   }
@@ -518,7 +640,7 @@ $('#grid').addEventListener('click', (e) => {
     if (!card.dataset.size) {
       const box = card.querySelector('.sizes');
       box.classList.remove('needs-size');
-      void box.offsetWidth; // reinicia la animación
+      void box.offsetWidth;
       box.classList.add('needs-size');
       toast('Elegí un talle primero', 'error');
       return;
@@ -547,19 +669,6 @@ $('#search').addEventListener('input', (e) => {
 
 $('#active-filter').addEventListener('click', resetAllFilters);
 $('#btn-reset-empty').addEventListener('click', resetAllFilters);
-
-$('#btn-coleccion').addEventListener('click', () => {
-  resetAllFilters();
-});
-$('#btn-nuevos').addEventListener('click', () => {
-  state.mode = 'new';
-  state.category = 'all';
-  state.search = '';
-  $('#search').value = '';
-  renderCategories();
-  renderGrid();
-  $('#coleccion').scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
 
 $('#btn-cart').addEventListener('click', openCart);
 $('#cart-close').addEventListener('click', closeCart);
@@ -592,11 +701,13 @@ function setProducts(list) {
   state.products = list;
   renderCategories();
   renderGrid();
+  hydrateHeroPosters();
   syncCartWithCatalog();
 }
 
 wireWhatsAppLinks();
 renderCart();
+startHeroAuto();
 
 if (!FIREBASE_READY) {
   console.warn('ROVIC: falta configurar js/firebase-config.js. Mostrando productos de ejemplo.');

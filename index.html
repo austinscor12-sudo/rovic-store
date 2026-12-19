@@ -7,10 +7,27 @@
   <meta name="description" content="ROVIC®: indumentaria urbana y lifestyle. Comprá online y cerrá tu pedido por WhatsApp.">
   <meta name="theme-color" content="#111111">
 
+  <!-- Open Graph / WhatsApp / Redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ROVIC®">
+  <meta property="og:title" content="ROVIC® | More than style. Indumentaria &amp; lifestyle.">
+  <meta property="og:description" content="ROVIC®: indumentaria urbana y lifestyle. Comprá online y cerrá tu pedido por WhatsApp.">
+  <meta property="og:url" content="https://rovic-store.pages.dev/">
+  <meta property="og:image" content="https://rovic-store.pages.dev/icons/store-512.png?v=6">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ROVIC® | More than style.">
+  <meta name="twitter:description" content="Indumentaria urbana y lifestyle. Comprá online y cerrá tu pedido por WhatsApp.">
+  <meta name="twitter:image" content="https://rovic-store.pages.dev/icons/store-512.png?v=6">
+
   <!-- PWA: manifiesto propio de la Tienda -->
-  <link rel="manifest" href="/manifest-store.json">
-  <link rel="icon" type="image/png" href="/icons/store-192.png">
-  <link rel="apple-touch-icon" href="/icons/store-apple-touch-icon.png">
+  <link rel="manifest" href="/manifest-store.json?v=6">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/store-192.png?v=6">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/store-512.png?v=6">
+  <link rel="shortcut icon" type="image/png" href="/icons/store-192.png?v=6">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/store-apple-touch-icon.png?v=6">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ROVIC">
@@ -19,8 +36,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="/css/variables.css">
-  <link rel="stylesheet" href="/css/store.css">
+  <link rel="stylesheet" href="/css/variables.css?v=6">
+  <link rel="stylesheet" href="/css/store.css?v=6">
 </head>
 <body data-app="store">
 
@@ -29,7 +46,10 @@
 
   <!-- Header fijo oscuro con Mega Menu -->
   <header class="site-header" id="site-header">
-    <a class="brand" href="#inicio" aria-label="ROVIC, ir al inicio">ROVIC<sup>®</sup></a>
+    <a class="brand" href="#inicio" aria-label="ROVIC, ir al inicio">
+      <img class="brand-mark" src="/icons/store-192.png?v=6" alt="" width="30" height="30" decoding="async">
+      <span class="brand-word">ROVIC<sup>®</sup></span>
+    </a>
 
     <nav class="main-nav" aria-label="Navegación principal">
       <div class="nav-mega-wrap" id="nav-mega-wrap">
@@ -113,6 +133,7 @@
         </div>
 
         <div class="mega-promo">
+          <img class="mega-promo-mark" src="/icons/store-512.png?v=6" alt="" aria-hidden="true">
           <span class="mega-promo-tag">DROP 2026</span>
           <p class="mega-promo-title">NUEVA TEMPORADA ROVIC<sup>®</sup></p>
           <p class="mega-promo-sub">Cortes oversize y urbanos</p>
@@ -126,7 +147,10 @@
   <div id="nav-overlay" class="nav-overlay" hidden></div>
   <aside id="mobile-nav" class="mobile-nav" aria-label="Menú móvil" inert>
     <div class="mobile-nav-head">
-      <span class="brand">ROVIC<sup>®</sup></span>
+      <span class="brand">
+        <img class="brand-mark" src="/icons/store-192.png?v=6" alt="" width="26" height="26">
+        <span class="brand-word">ROVIC<sup>®</sup></span>
+      </span>
       <button type="button" id="mobile-nav-close" class="icon-btn" aria-label="Cerrar menú">&times;</button>
     </div>
 
@@ -172,6 +196,7 @@
       </div>
 
       <div class="mega-promo mobile-promo">
+        <img class="mega-promo-mark" src="/icons/store-512.png?v=6" alt="" aria-hidden="true">
         <span class="mega-promo-tag">DROP 2026</span>
         <p class="mega-promo-title">NUEVA TEMPORADA ROVIC<sup>®</sup></p>
         <p class="mega-promo-sub">Cortes oversize y urbanos</p>
@@ -181,51 +206,157 @@
   </aside>
 
   <main id="inicio">
-    <!-- Portada Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-watermark" aria-hidden="true">ROVIC®</div>
+    <!-- Carrusel Hero de 3 pósters deslizables estilo Revston -->
+    <section
+      id="hero-carousel"
+      class="hero-carousel"
+      aria-roledescription="carrusel"
+      aria-label="Portadas destacadas ROVIC"
+    >
+      <div id="hero-track" class="hero-track">
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">
-            <span class="dot" aria-hidden="true"></span>
-            ROVIC<sup>®</sup> &nbsp;/&nbsp; INDUMENTARIA URBANA &amp; LIFESTYLE
-          </p>
-          <h1 id="hero-title" class="hero-headline">
-            MORE THAN STYLE
-            <span class="accent-line">CALIDAD QUE SE NOTA</span>
-          </h1>
-          <p class="hero-sub">Cortes oversize, moldería pensada para la calle y stock actualizado en tiempo real. Armá tu pedido y cerralo directo por WhatsApp.</p>
-          <div class="hero-actions">
-            <a id="btn-coleccion" class="btn btn-solid btn-lg" href="#coleccion">VER COLECCIÓN</a>
-            <button type="button" id="btn-nuevos" class="btn btn-outline btn-lg">NUEVOS INGRESOS</button>
+        <!-- Póster 1 -->
+        <article class="hero-slide hero-slide-1" data-slide-index="0">
+          <div class="hero-wm-row" aria-hidden="true">
+            <img src="/icons/store-512.png?v=6" alt="">
+            <img src="/icons/store-512.png?v=6" alt="">
+            <img src="/icons/store-512.png?v=6" alt="">
           </div>
-        </div>
+          <div class="hero-slide-inner">
+            <div class="hero-slide-copy">
+              <p class="hero-eyebrow">
+                <span>TIENDA OFICIAL</span>
+                <span class="eyebrow-sep">//</span>
+                <img class="eyebrow-mark" src="/icons/store-192.png?v=6" alt="">
+                <strong>ROVIC<sup>®</sup></strong>
+              </p>
+              <h1 class="hero-headline">
+                <span class="line-solid">MORE THAN STYLE</span>
+                <span class="line-outline">CALIDAD QUE SE NOTA</span>
+              </h1>
+              <span class="hero-accent-line" aria-hidden="true"></span>
+              <p class="hero-sub">Indumentaria urbana y lifestyle. Cortes oversize, stock real y cierre directo por WhatsApp.</p>
+              <div class="hero-actions">
+                <a id="btn-coleccion" class="btn btn-solid btn-lg" href="#coleccion" data-nav-mode="all" data-nav-cat="all" data-nav-q="">VER COLECCIÓN</a>
+                <button type="button" id="btn-nuevos" class="btn btn-outline btn-lg" data-nav-mode="new" data-nav-cat="all" data-nav-q="">NUEVOS INGRESOS</button>
+              </div>
+              <div class="hero-inline-meta">
+                <span>TALLES <strong>S A XXL</strong></span>
+                <span>PANTALONES <strong>38 A 48</strong></span>
+                <span>ENVÍOS <strong>A TODO EL PAÍS</strong></span>
+              </div>
+            </div>
 
-        <aside class="hero-panel" aria-label="Resumen de temporada">
-          <div class="hero-panel-top">
-            <span class="panel-badge">NUEVA TEMPORADA</span>
-            <span class="panel-year">EST. 2026</span>
+            <div class="hero-slide-visual" data-poster-slot="0" aria-hidden="true">
+              <div class="poster-mark-stage">
+                <img class="poster-fallback-mark" src="/icons/store-512.png?v=6" alt="">
+                <span class="poster-tag">DROP 2026</span>
+              </div>
+            </div>
           </div>
-          <div class="hero-panel-mark">
-            <strong>ROVIC<sup>®</sup></strong>
-            <span>STREETWEAR ARCHIVE</span>
+        </article>
+
+        <!-- Póster 2 -->
+        <article class="hero-slide hero-slide-2" data-slide-index="1" aria-hidden="true">
+          <div class="hero-wm-row" aria-hidden="true">
+            <img src="/icons/store-512.png?v=6" alt="">
+            <img src="/icons/store-512.png?v=6" alt="">
+            <img src="/icons/store-512.png?v=6" alt="">
           </div>
-          <dl class="hero-panel-meta">
-            <div>
-              <dt>Arriba</dt>
-              <dd>S — XXL</dd>
+          <div class="hero-slide-inner">
+            <div class="hero-slide-copy">
+              <p class="hero-eyebrow">
+                <span>NUEVA TEMPORADA</span>
+                <span class="eyebrow-sep">//</span>
+                <img class="eyebrow-mark" src="/icons/store-192.png?v=6" alt="">
+                <strong>EST. 2026</strong>
+              </p>
+              <h2 class="hero-headline">
+                <span class="line-solid">BERMUDAS &amp; CARGO</span>
+                <span class="line-outline">CORTES OVERSIZE</span>
+              </h2>
+              <span class="hero-accent-line" aria-hidden="true"></span>
+              <p class="hero-sub">Baggy, gabardina, jean y cargo utility con moldería amplia pensada para la calle.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-solid btn-lg" data-nav-cat="Bermudas" data-nav-q="">VER BERMUDAS</button>
+                <button type="button" class="btn btn-outline btn-lg" data-nav-cat="Pantalones" data-nav-q="cargo">VER PANTALONES</button>
+              </div>
+              <div class="hero-inline-meta">
+                <span>BAGGY &amp; <strong>CARGO</strong></span>
+                <span>GABARDINA &amp; <strong>JEAN</strong></span>
+                <span>STOCK <strong>ACTUALIZADO</strong></span>
+              </div>
             </div>
-            <div>
-              <dt>Abajo</dt>
-              <dd>38 — 48</dd>
+
+            <div class="hero-slide-visual" data-poster-slot="1" aria-hidden="true">
+              <div class="poster-mark-stage">
+                <img class="poster-fallback-mark" src="/icons/store-512.png?v=6" alt="">
+                <span class="poster-tag">38 — 48</span>
+              </div>
             </div>
-            <div>
-              <dt>Envíos</dt>
-              <dd>Todo el país</dd>
+          </div>
+        </article>
+
+        <!-- Póster 3 -->
+        <article class="hero-slide hero-slide-3" data-slide-index="2" aria-hidden="true">
+          <div class="hero-wm-row" aria-hidden="true">
+            <img src="/icons/store-512.png?v=6" alt="">
+            <img src="/icons/store-512.png?v=6" alt="">
+            <img src="/icons/store-512.png?v=6" alt="">
+          </div>
+          <div class="hero-slide-inner">
+            <div class="hero-slide-copy">
+              <p class="hero-eyebrow">
+                <span>OFERTAS &amp; ATENCIÓN</span>
+                <span class="eyebrow-sep">//</span>
+                <img class="eyebrow-mark" src="/icons/store-192.png?v=6" alt="">
+                <strong>ROVIC<sup>®</sup></strong>
+              </p>
+              <h2 class="hero-headline">
+                <span class="line-solid">OFERTAS ACTIVAS</span>
+                <span class="line-outline">PEDIDO POR WHATSAPP</span>
+              </h2>
+              <span class="hero-accent-line" aria-hidden="true"></span>
+              <p class="hero-sub">Descuentos en prendas seleccionadas. Coordiná tu talle, pago y envío directo con nosotros.</p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-solid btn-lg" data-nav-mode="sale" data-nav-cat="all" data-nav-q="">VER OFERTAS</button>
+                <a class="btn btn-outline btn-lg" href="https://wa.me/" data-wa-link target="_blank" rel="noopener">CONSULTAR TALLE</a>
+              </div>
+              <div class="hero-inline-meta">
+                <span>TRANSFERENCIA &amp; <strong>EFECTIVO</strong></span>
+                <span>MOTOMANDADO <strong>EN EL DÍA</strong></span>
+                <span>CAMBIO <strong>10 DÍAS</strong></span>
+              </div>
             </div>
-          </dl>
-        </aside>
+
+            <div class="hero-slide-visual" data-poster-slot="2" aria-hidden="true">
+              <div class="poster-mark-stage">
+                <img class="poster-fallback-mark" src="/icons/store-512.png?v=6" alt="">
+                <span class="poster-tag">SALE %</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Flechas laterales (desktop) -->
+      <button type="button" id="hero-prev" class="hero-arrow hero-arrow-prev" aria-label="Póster anterior">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+      <button type="button" id="hero-next" class="hero-arrow hero-arrow-next" aria-label="Siguiente póster">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+
+      <!-- 3 puntitos de navegación abajo centrados (estilo Revston) -->
+      <div id="hero-dots" class="hero-dots" role="tablist" aria-label="Seleccionar portada">
+        <button type="button" class="hero-dot active" role="tab" aria-selected="true" aria-label="Portada 1" data-slide="0"></button>
+        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Portada 2" data-slide="1"></button>
+        <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Portada 3" data-slide="2"></button>
       </div>
     </section>
 
@@ -350,7 +481,10 @@
     <div class="footer-grid">
       <div class="footer-col">
         <h4>SOBRE NOSOTROS</h4>
-        <p class="footer-brand">ROVIC<sup>®</sup></p>
+        <p class="footer-brand">
+          <img class="brand-mark" src="/icons/store-192.png?v=6" alt="" width="34" height="34">
+          <span>ROVIC<sup>®</sup></span>
+        </p>
         <p class="footer-text">More than style. Indumentaria &amp; lifestyle.</p>
         <p class="footer-text">Corrientes, Argentina</p>
       </div>
@@ -385,7 +519,7 @@
 
   <div id="toasts" class="toast-wrap" aria-live="polite"></div>
 
-  <script type="module" src="/js/install-app.js"></script>
-  <script type="module" src="/js/store.js"></script>
+  <script type="module" src="/js/install-app.js?v=6"></script>
+  <script type="module" src="/js/store.js?v=6"></script>
 </body>
 </html>

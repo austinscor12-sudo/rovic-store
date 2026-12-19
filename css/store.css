@@ -1,4 +1,4 @@
-/* ROVIC® | Estilos de la Tienda (UI/UX streetwear) */
+/* ROVIC® | Estilos de la Tienda (Carrusel de 3 pósters + Mega Menu) */
 
 html {
   scroll-behavior: smooth;
@@ -13,7 +13,7 @@ body[data-app="store"] {
   display: inline;
 }
 
-/* ---------- Header fijo + Mega Menu ---------- */
+/* ---------- Header fijo + Logo real R ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -22,7 +22,7 @@ body[data-app="store"] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: calc(.7rem + var(--safe-top, 0px)) var(--pad-x, clamp(1rem, 4vw, 3rem)) .7rem;
+  padding: calc(.65rem + var(--safe-top, 0px)) var(--pad-x, clamp(1rem, 4vw, 3rem)) .65rem;
   background: rgba(17, 17, 17, .94);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -31,25 +31,37 @@ body[data-app="store"] {
 
 .brand {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
   font-weight: 800;
   font-stretch: 125%;
   font-variation-settings: "wdth" 125, "wght" 800;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   letter-spacing: .05em;
   text-decoration: none;
   color: #ffffff;
 }
+.brand-mark {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  flex: none;
+}
+.brand-word sup,
 .brand sup {
   font-size: .5em;
   font-weight: 600;
-  margin-left: .1em;
+  margin-left: .08em;
 }
 
 /* Navegación central (desktop) */
 .main-nav {
   display: none;
   align-items: center;
-  gap: .2rem;
+  gap: .15rem;
 }
 
 .nav-mega-wrap {
@@ -61,13 +73,13 @@ body[data-app="store"] {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
-  padding: .55rem .8rem;
+  padding: .55rem .78rem;
   background: transparent;
   border: 0;
   border-radius: 6px;
   color: #d4d4d4;
   font-family: inherit;
-  font-size: .78rem;
+  font-size: .77rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -276,26 +288,26 @@ body[data-app="store"] {
   min-height: 215px;
   padding: 1.5rem;
   background:
-    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, .10), transparent 55%),
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, .09), transparent 55%),
     linear-gradient(155deg, #1b1b1b 0%, #101010 100%);
   border: 1px solid #2e2e2e;
   border-radius: 10px;
 }
-.mega-promo::before {
-  content: "ROVIC";
+.mega-promo-mark {
   position: absolute;
-  top: -.15em;
-  right: -.05em;
-  font-size: 5rem;
-  font-weight: 900;
-  font-variation-settings: "wdth" 68, "wght" 900;
-  letter-spacing: -.03em;
-  color: rgba(255, 255, 255, .04);
+  top: -12px;
+  right: -12px;
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  opacity: .09;
+  mix-blend-mode: lighten;
   pointer-events: none;
   user-select: none;
 }
 
 .mega-promo-tag {
+  position: relative;
   margin-bottom: .55rem;
   padding: .22rem .55rem;
   background: rgba(255, 255, 255, .08);
@@ -308,6 +320,7 @@ body[data-app="store"] {
 }
 
 .mega-promo-title {
+  position: relative;
   margin: 0;
   font-size: 1.45rem;
   font-weight: 900;
@@ -323,12 +336,14 @@ body[data-app="store"] {
 }
 
 .mega-promo-sub {
+  position: relative;
   margin: .45rem 0 1.15rem;
   font-size: .88rem;
   color: #a3a3a3;
 }
 
 .mega-promo-btn {
+  position: relative;
   font-weight: 800;
   letter-spacing: .06em;
 }
@@ -350,7 +365,11 @@ body[data-app="store"] {
     gap: .5rem;
   }
   .brand {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
   }
   .header-actions {
     gap: .35rem;
@@ -507,237 +526,388 @@ body[data-app="store"] {
   margin-top: .5rem;
 }
 
-/* ---------- Portada Hero de impacto ---------- */
-.hero {
+/* ---------- Carrusel Hero de 3 pósters (estilo Revston) ---------- */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #0d0d0d;
+  border-bottom: 1px solid #1f1f1f;
+  touch-action: pan-y;
+}
+
+.hero-track {
+  display: flex;
+  width: 100%;
+  transform: translate3d(0, 0, 0);
+  transition: transform .62s var(--ease, cubic-bezier(.22, 1, .36, 1));
+  will-change: transform;
+}
+
+.hero-slide {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  min-height: clamp(460px, 74svh, 740px);
+  flex: 0 0 100%;
+  min-width: 100%;
+  min-height: clamp(430px, 64svh, 520px);
   display: flex;
   align-items: center;
-  padding: clamp(2.5rem, 6vw, 4.5rem) var(--pad-x, clamp(1rem, 4vw, 3rem));
+  overflow: hidden;
+}
+
+.hero-slide-1 {
   background:
-    radial-gradient(ellipse 65% 60% at 80% 25%, rgba(255, 255, 255, .085), transparent 65%),
-    radial-gradient(ellipse 50% 50% at 10% 90%, rgba(255, 255, 255, .04), transparent 70%),
-    linear-gradient(180deg, #0f0f0f 0%, #090909 100%);
-  border-bottom: 1px solid #1f1f1f;
+    radial-gradient(ellipse 60% 80% at 84% 45%, rgba(255, 255, 255, .10), transparent 68%),
+    linear-gradient(125deg, #0e0e0e 0%, #1a1a1a 56%, #2a2a2a 100%);
+}
+.hero-slide-2 {
+  background:
+    radial-gradient(ellipse 62% 85% at 80% 50%, rgba(255, 255, 255, .09), transparent 65%),
+    linear-gradient(125deg, #0a0a0a 0%, #161616 58%, #262626 100%);
+}
+.hero-slide-3 {
+  background:
+    radial-gradient(ellipse 58% 82% at 82% 45%, rgba(225, 29, 72, .16), transparent 64%),
+    linear-gradient(125deg, #0d0d0d 0%, #191919 56%, #272223 100%);
 }
 
-.hero::before {
+/* Textura sutil grano + fila de logos R de marca de agua */
+.hero-slide::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -2;
-  opacity: .065;
+  opacity: .06;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  pointer-events: none;
 }
 
-.hero::after {
-  content: "";
+.hero-wm-row {
   position: absolute;
   inset: 0;
-  z-index: -2;
-  opacity: .22;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, .04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, .04) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 80% at 50% 45%, #000 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 45%, #000 20%, transparent 100%);
-}
-
-.hero-watermark {
-  position: absolute;
-  right: -4vw;
-  bottom: -6vw;
   z-index: -1;
-  font-size: clamp(7rem, 24vw, 24rem);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125, "wght" 900;
-  line-height: .8;
-  letter-spacing: -.04em;
-  color: rgba(255, 255, 255, .028);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2rem;
+  opacity: .055;
   pointer-events: none;
   user-select: none;
+  overflow: hidden;
+}
+.hero-wm-row img {
+  width: clamp(190px, 24vw, 310px);
+  height: clamp(190px, 24vw, 310px);
+  object-fit: contain;
+  mix-blend-mode: lighten;
 }
 
-.hero-grid {
+.hero-slide-inner {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
+  padding: clamp(2rem, 4.5vw, 3rem) var(--pad-x, clamp(1rem, 4vw, 3rem)) 3.6rem;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 1.5rem;
   align-items: center;
 }
 
-@media (min-width: 960px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.4fr) minmax(280px, .8fr);
-    gap: 3.5rem;
+@media (min-width: 880px) {
+  .hero-slide-inner {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, .75fr);
+    gap: 2.5rem;
+    padding-bottom: 3.4rem;
   }
+}
+
+.hero-slide-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
-  margin: 0 0 1.25rem;
-  padding: .35rem .8rem;
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid #2b2b2b;
-  border-radius: 999px;
-  color: #cfcfcf;
-  font-size: .72rem;
+  gap: .5rem;
+  margin: 0 0 .9rem;
+  font-size: .74rem;
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: .16em;
   text-transform: uppercase;
+  color: #d4d4d4;
 }
-.hero-eyebrow .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #25d366;
-  box-shadow: 0 0 8px #25d366;
+.eyebrow-sep {
+  color: #6f6f6f;
+}
+.eyebrow-mark {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+.hero-eyebrow strong {
+  color: #fff;
+  font-weight: 800;
 }
 
 .hero-headline {
   margin: 0;
-  font-size: clamp(3.1rem, 11.2vw, 7.6rem);
+  font-size: clamp(2.35rem, 6.2vw, 4.9rem);
   font-weight: 900;
-  font-stretch: 68%;
-  font-variation-settings: "wdth" 68, "wght" 900;
-  line-height: .88;
+  font-stretch: 72%;
+  font-variation-settings: "wdth" 72, "wght" 900;
+  line-height: .94;
   letter-spacing: -.01em;
   text-transform: uppercase;
+}
+.hero-headline .line-solid {
+  display: block;
   color: #ffffff;
 }
-.hero-headline .accent-line {
+.hero-headline .line-outline {
   display: block;
   margin-top: .08em;
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, .86);
 }
+.hero-slide-3 .hero-headline .line-solid {
+  color: #ff4b5c;
+}
 
-@media (min-width: 760px) {
-  .hero-headline .accent-line {
-    -webkit-text-stroke: 2px rgba(255, 255, 255, .9);
-  }
+.hero-accent-line {
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin: 1.1rem 0 .9rem;
+  background: #ffffff;
 }
 
 .hero-sub {
-  margin: 1.4rem 0 2rem;
-  max-width: 48ch;
-  font-size: clamp(.98rem, 1.8vw, 1.15rem);
-  line-height: 1.55;
-  color: var(--muted, #a3a3a3);
+  margin: 0 0 1.4rem;
+  max-width: 46ch;
+  font-size: clamp(.92rem, 1.5vw, 1.05rem);
+  line-height: 1.48;
+  color: #c2c2c2;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: .85rem;
+  gap: .7rem;
+  width: 100%;
 }
 .hero-actions .btn {
-  flex: 1 1 210px;
-  max-width: 280px;
-  min-height: 54px;
+  flex: 1 1 165px;
+  max-width: 240px;
+  min-height: 48px;
+  font-size: .84rem;
   font-weight: 800;
   letter-spacing: .07em;
 }
 
-/* Panel editorial derecho (desktop) */
-.hero-panel {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2.25rem;
-  padding: 1.75rem;
-  background: linear-gradient(160deg, rgba(28, 28, 28, .85), rgba(14, 14, 14, .92));
-  border: 1px solid #2b2b2b;
-  border-radius: 12px;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, .55);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+.hero-inline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.4rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  font-size: .74rem;
+  letter-spacing: .08em;
+  color: #b5b5b5;
+  text-transform: uppercase;
+}
+.hero-inline-meta strong {
+  color: #ffffff;
+  font-weight: 800;
 }
 
-@media (min-width: 960px) {
-  .hero-panel {
+/* Zona visual derecha (foto real de Firestore o logo R estilizado) */
+.hero-slide-visual {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 330px;
+}
+
+@media (min-width: 880px) {
+  .hero-slide-visual {
     display: flex;
   }
 }
 
-.hero-panel-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-}
-.panel-badge {
-  padding: .25rem .6rem;
-  background: #ffffff;
-  color: #111111;
-  font-size: .68rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-  border-radius: 4px;
-}
-.panel-year {
-  font-size: .74rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  color: #8f8f8f;
-}
-
-.hero-panel-mark {
+.poster-mark-stage {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: .3rem;
-  padding: 2rem 0;
-  border-top: 1px solid #262626;
-  border-bottom: 1px solid #262626;
+  align-items: center;
+  justify-content: center;
+  width: min(340px, 100%);
+  aspect-ratio: 1 / 1;
 }
-.hero-panel-mark strong {
-  font-size: clamp(2.6rem, 4.2vw, 3.6rem);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125, "wght" 900;
-  letter-spacing: .01em;
-  line-height: 1;
-  color: #ffffff;
+.poster-fallback-mark {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  opacity: .96;
+  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, .6));
 }
-.hero-panel-mark sup {
-  font-size: .36em;
-  font-weight: 600;
-  margin-left: .1em;
-}
-.hero-panel-mark span {
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .24em;
-  color: #8a8a8a;
+.poster-tag {
+  margin-top: -.4rem;
+  padding: .28rem .78rem;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  background: rgba(17, 17, 17, .65);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: #f5f5f5;
 }
 
-.hero-panel-meta {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: .75rem;
-  margin: 0;
+/* Cuando Firestore ya tiene foto real, se monta como póster editorial */
+.poster-photo-card {
+  position: relative;
+  width: min(315px, 100%);
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, .62);
+  background: #141414;
 }
-.hero-panel-meta dt {
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: #7d7d7d;
-  margin-bottom: .25rem;
+.poster-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-.hero-panel-meta dd {
-  margin: 0;
-  font-size: .88rem;
+.poster-photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem .95rem .85rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, .88) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.poster-photo-caption span {
+  font-size: .78rem;
   font-weight: 700;
-  color: #f5f5f5;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.poster-photo-caption strong {
+  font-size: .82rem;
+  font-weight: 800;
+  color: #ffffff;
+  flex: none;
+}
+
+/* En celular, mostrar una R sutil de marca de agua a la derecha */
+@media (max-width: 879px) {
+  .hero-slide {
+    min-height: 410px;
+  }
+  .hero-wm-row {
+    justify-content: flex-end;
+    padding-right: -10%;
+    opacity: .075;
+  }
+  .hero-wm-row img:not(:first-child) {
+    display: none;
+  }
+  .hero-wm-row img:first-child {
+    width: 240px;
+    height: 240px;
+    transform: translateX(18%);
+  }
+  .hero-inline-meta {
+    gap: .4rem 1rem;
+    font-size: .68rem;
+    margin-top: 1.2rem;
+  }
+}
+
+/* Flechas laterales desktop */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 42px;
+  height: 42px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(14, 14, 14, .58);
+  color: #ffffff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .22s, background .2s, border-color .2s;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.hero-arrow-prev { left: 16px; }
+.hero-arrow-next { right: 16px; }
+.hero-arrow:hover {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .6);
+}
+
+@media (min-width: 960px) {
+  .hero-arrow {
+    display: inline-flex;
+  }
+  .hero-carousel:hover .hero-arrow,
+  .hero-carousel:focus-within .hero-arrow {
+    opacity: 1;
+  }
+}
+
+/* 3 puntitos de navegación abajo centrados */
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.hero-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, .55);
+  background: transparent;
+  cursor: pointer;
+  transition: width .24s var(--ease, ease), background .2s, border-color .2s;
+}
+.hero-dot:hover {
+  border-color: #ffffff;
+}
+.hero-dot.active {
+  width: 28px;
+  background: #ffffff;
+  border-color: #ffffff;
 }
 
 /* ---------- Franja de 3 beneficios estilo Revston ---------- */
@@ -747,7 +917,7 @@ body[data-app="store"] {
 }
 
 .benefits-inner {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
@@ -758,7 +928,7 @@ body[data-app="store"] {
   align-items: center;
   justify-content: flex-start;
   gap: .95rem;
-  padding: 1.15rem var(--pad-x, clamp(1rem, 4vw, 3rem));
+  padding: 1.05rem var(--pad-x, clamp(1rem, 4vw, 3rem));
   border-bottom: 1px solid #242424;
 }
 .benefit-item:last-child {
@@ -767,8 +937,8 @@ body[data-app="store"] {
 
 .benefit-icon {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
   border-radius: 8px;
@@ -786,19 +956,19 @@ body[data-app="store"] {
 }
 .benefit-item span {
   display: block;
-  margin-top: .18rem;
-  font-size: .84rem;
+  margin-top: .16rem;
+  font-size: .82rem;
   color: #a3a3a3;
 }
 
 @media (min-width: 860px) {
   .benefits-inner {
     grid-template-columns: repeat(3, 1fr);
-    padding: .35rem var(--pad-x, clamp(1rem, 4vw, 3rem));
+    padding: .2rem var(--pad-x, clamp(1rem, 4vw, 3rem));
   }
   .benefit-item {
     justify-content: center;
-    padding: 1.25rem 1.5rem;
+    padding: 1.15rem 1.4rem;
     border-bottom: 0;
     border-right: 1px solid #262626;
   }
@@ -812,7 +982,7 @@ body[data-app="store"] {
   scroll-margin-top: 72px;
   max-width: 1360px;
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 5.5rem) var(--pad-x, clamp(1rem, 4vw, 3rem));
+  padding: clamp(2.75rem, 6vw, 5rem) var(--pad-x, clamp(1rem, 4vw, 3rem));
 }
 
 .shop-head {
@@ -999,14 +1169,27 @@ body[data-app="store"] {
 .card-noimg {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background: #141414;
+}
+.card-noimg img {
+  position: static;
+  width: 42%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  opacity: .5;
+  mix-blend-mode: lighten;
+}
+.card-noimg span {
+  font-size: .72rem;
   font-weight: 800;
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125, "wght" 800;
-  color: #303030;
-  font-size: 1.45rem;
-  letter-spacing: .04em;
+  letter-spacing: .16em;
+  color: #4f4f4f;
 }
 
 .badge {
@@ -1347,7 +1530,6 @@ body[data-app="store"] {
   overflow-y: auto;
 }
 
-/* Pasos numerados (Cómo comprar) */
 .steps-list {
   list-style: none;
   margin: 0;
@@ -1391,7 +1573,6 @@ body[data-app="store"] {
   color: #b5b5b5;
 }
 
-/* Acordeón FAQ (<details>) */
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -1449,12 +1630,11 @@ body[data-app="store"] {
   transform: translate(-50%, -50%) rotate(0deg);
 }
 .faq-answer {
-  padding: 0 1.1rem 1rem;
+  padding: .85rem 1.1rem 1rem;
   font-size: .89rem;
   line-height: 1.55;
   color: #bdbdbd;
   border-top: 1px solid #292929;
-  padding-top: .85rem;
 }
 .faq-answer p {
   margin: 0;
@@ -1466,7 +1646,6 @@ body[data-app="store"] {
   background: #141414;
 }
 
-/* Botón verde WhatsApp dentro del modal */
 .btn-wa {
   width: 100%;
   min-height: 48px;
@@ -1504,7 +1683,7 @@ body[data-app="store"] {
   justify-content: center;
   background: #25d366;
   border-radius: 50%;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .48), 0 0 0 0 rgba(37, 211, 102, .45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .48);
   transition: transform .2s var(--ease, ease), filter .2s;
 }
 .wa-float:hover {
@@ -1539,12 +1718,19 @@ body[data-app="store"] {
 }
 
 .footer-brand {
-  margin: 0 0 .45rem;
+  margin: 0 0 .55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
   color: #ffffff;
   font-weight: 900;
   font-stretch: 125%;
   font-variation-settings: "wdth" 125, "wght" 900;
   font-size: 1.45rem;
+}
+.footer-brand .brand-mark {
+  width: 34px;
+  height: 34px;
 }
 .footer-brand sup {
   font-size: .48em;

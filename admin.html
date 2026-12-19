@@ -8,9 +8,11 @@
   <meta name="theme-color" content="#111111">
 
   <!-- PWA: manifiesto propio del Panel (se instala como app separada de la Tienda) -->
-  <link rel="manifest" href="/manifest-admin.json">
-  <link rel="icon" type="image/png" href="/icons/admin-192.png">
-  <link rel="apple-touch-icon" href="/icons/admin-apple-touch-icon.png">
+  <link rel="manifest" href="/manifest-admin.json?v=6">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/admin-192.png?v=6">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/admin-512.png?v=6">
+  <link rel="shortcut icon" type="image/png" href="/icons/admin-192.png?v=6">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/admin-apple-touch-icon.png?v=6">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ROVIC Admin">
@@ -19,14 +21,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="/css/variables.css">
-  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/variables.css?v=6">
+  <link rel="stylesheet" href="/css/admin.css?v=6">
 </head>
 <body data-app="admin">
 
   <!-- Pantalla de acceso -->
   <section id="view-login" class="login">
     <div class="login-box">
+      <img src="/icons/admin-192.png?v=6" alt="ROVIC Admin" width="76" height="76" style="display:block;margin:0 auto 12px;object-fit:contain;mix-blend-mode:lighten;">
       <h1 class="login-brand">ROVIC<sup>®</sup> Admin</h1>
       <p class="login-text">Panel privado. Ingresá con la cuenta de Google del dueño.</p>
       <button type="button" id="btn-google" class="btn btn-solid btn-lg btn-block">Ingresar con Google</button>
@@ -38,7 +41,10 @@
   <!-- Panel -->
   <div id="view-app" hidden>
     <header class="admin-header">
-      <span class="brand">ROVIC<sup>®</sup> Admin</span>
+      <span class="brand" style="display:inline-flex;align-items:center;gap:.45rem;">
+        <img src="/icons/admin-192.png?v=6" alt="" width="28" height="28" style="object-fit:contain;mix-blend-mode:lighten;flex:none;">
+        <span>ROVIC<sup>®</sup> Admin</span>
+      </span>
       <div class="header-actions">
         <span id="user-email" class="user-email"></span>
         <button type="button" id="btn-install" class="btn btn-sm btn-outline">Descargar App</button>
@@ -91,7 +97,7 @@
         <input id="f-category" name="category" class="field" type="text" list="category-list" required maxlength="40" placeholder="Bermudas, Remeras, Buzos…">
         <datalist id="category-list"></datalist>
 
-          <fieldset class="fieldset">
+        <fieldset class="fieldset">
           <legend class="field-label">Stock por talle (elegí letras o números)</legend>
           <p class="hint" style="margin-bottom: 6px;">Bermudas / Pantalones:</p>
           <div class="chip-checks" id="size-checks-num" style="margin-bottom: 10px;">
@@ -112,7 +118,6 @@
           </div>
           <p class="hint">Talle tildado = hay stock. Destildalo para marcarlo agotado.</p>
         </fieldset>
-
 
         <div class="toggles">
           <label class="toggle"><input type="checkbox" name="active" checked><span>Visible en la tienda</span></label>
@@ -138,7 +143,7 @@
 
   <div id="toasts" class="toast-wrap" aria-live="polite"></div>
 
-  <script type="module" src="/js/install-app.js"></script>
-  <script type="module" src="/js/admin.js"></script>
+  <script type="module" src="/js/install-app.js?v=6"></script>
+  <script type="module" src="/js/admin.js?v=6"></script>
 </body>
 </html>

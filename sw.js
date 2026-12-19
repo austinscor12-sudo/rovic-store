@@ -4,17 +4,17 @@
  * - CSS/JS/íconos/fuentes/imágenes de Cloudinary: caché primero y se actualiza en segundo plano.
  * - Firestore, Auth y cualquier POST nunca se interceptan.
  * IMPORTANTE: cada vez que cambies CSS/JS y vuelvas a desplegar, subí el número de VERSION. */
-const VERSION = 'rovic-v5';
+const VERSION = 'rovic-v6';
 const STATIC = `${VERSION}-static`;
 const RUNTIME = `${VERSION}-runtime`;
 
 const PRECACHE = [
   '/', '/admin',
-  '/css/variables.css', '/css/store.css', '/css/admin.css',
-  '/js/firebase-config.js', '/js/store.js', '/js/admin.js', '/js/install-app.js',
-  '/manifest-store.json', '/manifest-admin.json',
-  '/icons/store-192.png', '/icons/store-512.png',
-  '/icons/admin-192.png', '/icons/admin-512.png'
+  '/css/variables.css?v=6', '/css/store.css?v=6', '/css/admin.css?v=6',
+  '/js/firebase-config.js', '/js/store.js?v=6', '/js/admin.js?v=6', '/js/install-app.js?v=6',
+  '/manifest-store.json?v=6', '/manifest-admin.json?v=6',
+  '/icons/store-192.png?v=6', '/icons/store-512.png?v=6',
+  '/icons/admin-192.png?v=6', '/icons/admin-512.png?v=6'
 ];
 
 const CDN_HOSTS = ['res.cloudinary.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -22,7 +22,6 @@ const CDN_HOSTS = ['res.cloudinary.com', 'fonts.googleapis.com', 'fonts.gstatic.
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(STATIC);
-    // allSettled: si algún recurso falla (ej. /admin en local), igual se instala
     await Promise.allSettled(PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' }))));
     await self.skipWaiting();
   })());
