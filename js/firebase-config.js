@@ -19,7 +19,7 @@ export const firebaseConfig = {
 
 /* ---------- 2) EMAIL DEL DUEÑO ----------
    Solo esta cuenta de Google puede entrar a admin.html. */
-export const ADMIN_EMAIL = 'ezemedagus12@gmail.com';
+export const ADMIN_EMAIL = 'alanblog04@gmail.com';
 
 /* ---------- 3) CLOUDINARY (fotos) ----------
    Dashboard de Cloudinary > Settings > Upload > Upload presets > Add upload preset
