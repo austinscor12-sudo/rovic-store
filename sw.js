@@ -4,7 +4,7 @@
  * - CSS/JS/íconos/fuentes/imágenes de Cloudinary: caché primero y se actualiza en segundo plano.
  * - Firestore, Auth y cualquier POST nunca se interceptan.
  * IMPORTANTE: cada vez que cambies CSS/JS y vuelvas a desplegar, subí el número de VERSION. */
-const VERSION = 'rovic-v1';
+const VERSION = 'rovic-v2';
 const STATIC = `${VERSION}-static`;
 const RUNTIME = `${VERSION}-runtime`;
 
